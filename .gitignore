@@ -1,0 +1,8 @@
+# Ignore any folder named venv anywhere in the project
+**/venv/
+venv/
+
+# Ignore other common python artifacts
+__pycache__/
+*.pyc
+.env
