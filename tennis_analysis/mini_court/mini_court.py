@@ -202,10 +202,12 @@ class MiniCourt():
 
             output_player_bboxes_dict = {}
             for player_id, bbox in player_bbox.items():
+                if player_id not in player_heights:
+                    continue
                 foot_position = get_foot_position(bbox)
 
                 # Get The closest keypoint in pixels
-                closest_key_point_index = get_closest_keypoint_index(foot_position,original_court_key_points, [0,2,12,13])
+                closest_key_point_index = get_closest_keypoint_index(foot_position,original_court_key_points, [0,2,4,6])
                 closest_key_point = (original_court_key_points[closest_key_point_index*2], 
                                      original_court_key_points[closest_key_point_index*2+1])
 
@@ -226,7 +228,7 @@ class MiniCourt():
 
                 if closest_player_id_to_ball == player_id:
                     # Get The closest keypoint in pixels
-                    closest_key_point_index = get_closest_keypoint_index(ball_position,original_court_key_points, [0,2,12,13])
+                    closest_key_point_index = get_closest_keypoint_index(ball_position,original_court_key_points, [0,2,4,6])
                     closest_key_point = (original_court_key_points[closest_key_point_index*2], 
                                         original_court_key_points[closest_key_point_index*2+1])
                     
@@ -243,10 +245,16 @@ class MiniCourt():
     
     def draw_points_on_mini_court(self,frames,postions, color=(0,255,0)):
         for frame_num, frame in enumerate(frames):
+            if frame_num >= len(postions): continue
+            if frame_num >= len(postions):
+                continue
+            if frame_num >= len(postions):
+                continue
+            if frame_num >= len(postions):
+                continue
             for _, position in postions[frame_num].items():
                 x,y = position
                 x= int(x)
                 y= int(y)
                 cv2.circle(frame, (x,y), 5, color, -1)
         return frames
-

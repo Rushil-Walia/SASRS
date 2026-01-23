@@ -20,7 +20,7 @@ def main():
 
     # Detect Players and Ball
     player_tracker = PlayerTracker(model_path='yolov8x')
-    ball_tracker = BallTracker(model_path='models/yolo5_last.pt')
+    ball_tracker = BallTracker(model_path='models/yolov8n.pt')
 
     player_detections = player_tracker.detect_frames(video_frames,
                                                      read_from_stub=True,
@@ -73,8 +73,11 @@ def main():
         ball_shot_time_in_seconds = (end_frame-start_frame)/24 # 24fps
 
         # Get distance covered by the ball
-        distance_covered_by_ball_pixels = measure_distance(ball_mini_court_detections[start_frame][1],
-                                                           ball_mini_court_detections[end_frame][1])
+        distance_covered_by_ball_pixels = 0
+        if end_frame < len(ball_mini_court_detections):
+            distance_covered_by_ball_pixels = measure_distance(ball_mini_court_detections[start_frame][1],
+                                                               ball_mini_court_detections[end_frame][1])
+
         distance_covered_by_ball_meters = convert_pixel_distance_to_meters( distance_covered_by_ball_pixels,
                                                                            constants.DOUBLE_LINE_WIDTH,
                                                                            mini_court.get_width_of_mini_court()
@@ -83,15 +86,21 @@ def main():
         # Speed of the ball shot in km/h
         speed_of_ball_shot = distance_covered_by_ball_meters/ball_shot_time_in_seconds * 3.6
 
-        # player who the ball
+        # player who shot the ball
         player_positions = player_mini_court_detections[start_frame]
         player_shot_ball = min( player_positions.keys(), key=lambda player_id: measure_distance(player_positions[player_id],
                                                                                                  ball_mini_court_detections[start_frame][1]))
 
         # opponent player speed
         opponent_player_id = 1 if player_shot_ball == 2 else 2
-        distance_covered_by_opponent_pixels = measure_distance(player_mini_court_detections[start_frame][opponent_player_id],
-                                                                player_mini_court_detections[end_frame][opponent_player_id])
+        distance_covered_by_opponent_pixels = 0
+        
+        # SAFEGUARD: Check if end_frame exists AND if opponent_player_id exists in start_frame
+        if end_frame < len(ball_mini_court_detections):
+            if opponent_player_id in player_mini_court_detections[start_frame] and opponent_player_id in player_mini_court_detections[end_frame]:
+                 distance_covered_by_opponent_pixels = measure_distance(player_mini_court_detections[start_frame][opponent_player_id],
+                                                                        player_mini_court_detections[end_frame][opponent_player_id])
+
         distance_covered_by_opponent_meters = convert_pixel_distance_to_meters( distance_covered_by_opponent_pixels,
                                                                            constants.DOUBLE_LINE_WIDTH,
                                                                            mini_court.get_width_of_mini_court()

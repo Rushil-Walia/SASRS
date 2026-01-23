@@ -6,9 +6,14 @@ import numpy as np
 
 class CourtLineDetector:
     def __init__(self, model_path):
-        self.model = models.resnet50(pretrained=True)
-        self.model.fc = torch.nn.Linear(self.model.fc.in_features, 14*2) 
-        self.model.load_state_dict(torch.load(model_path, map_location='cpu'))
+        self.model = models.resnet18(pretrained=True)
+        self.model.fc = torch.nn.Linear(self.model.fc.in_features, 16) 
+        # FIX ADDED BY GEMINI
+        state_dict = torch.load(model_path, map_location='cpu')
+        new_state_dict = {}
+        for k, v in state_dict.items():
+            new_state_dict[k.replace('backbone.', '')] = v
+        self.model.load_state_dict(new_state_dict)
         self.transform = transforms.Compose([
             transforms.ToPILImage(),
             transforms.Resize((224, 224)),
