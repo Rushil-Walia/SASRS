@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+      - ./models:/app/models
+    environment:
+      - SASRS_APP_NAME=SASRS
+      - SASRS_DATABASE_URL=sqlite:///./storage/sasrs.db
+      - SASRS_STORAGE_ROOT=./storage
+      - SASRS_MODEL_DIR=./models
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  storage:
+  models:

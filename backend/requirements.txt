@@ -1,0 +1,32 @@
+# SASRS Backend Dependencies
+# Core
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-multipart>=0.0.6
+
+# Database
+sqlalchemy>=2.0.23
+
+# Computer Vision / AI
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.0
+
+# Data processing
+pandas>=2.0.0
+scipy>=1.11.0
+
+# WebSocket
+websockets>=12.0
+
+# Utilities
+python-dotenv>=1.0.0
+tqdm>=4.65.0
+
+# Testing
+pytest>=7.4.0
+httpx>=0.25.0
